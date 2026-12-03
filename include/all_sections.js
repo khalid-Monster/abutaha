@@ -54,6 +54,13 @@ async function loadeSections() {
                         let loding = document.querySelector(".loader-container");
                         loding.style.display = "flex";
 
+                        const itemQuery = query(collection(db,"items"), where("section_id" , "==" ,sectionId));
+                        const itemSnapshot = await getDocs(itemQuery);
+                        const deletItemsOne = itemSnapshot.docs.map(async (items) => {
+                            await deleteDoc(doc(db,"items",items.id));
+                        });
+                        await Promise.all(deletItemsOne);
+
                         await deleteDoc(doc(db,"sections",sectionId));
                         sectionbody.remove();
 
